@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Loop Creativo | Agencia de Marketing Digital en Santo Domingo, RD</title>
-  <meta name="description" content="Agencia de marketing digital en Santo Domingo, RD: manejo de redes sociales, diseño gráfico, branding, producción audiovisual, fotografía y publicidad digital." />
+  <meta name="description" content="Agencia de marketing digital en Santo Domingo, RD: diseño gráfico y flyers, fotografía, producción audiovisual, manejo de redes sociales y publicidad digital." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Loop Creativo" />
   <meta name="theme-color" content="#0A0A0A" />
@@ -2674,16 +2674,17 @@
       <p class="section-label">Portafolio</p>
       <h2 class="section-title">Trabajo <span>seleccionado</span></h2>
       <div class="divider"></div>
+      <p class="section-intro" data-en="Graphic design, flyers and social media artwork, product and event photography, and booth setups for brands in Santo Domingo and across the Dominican Republic.">Diseño gráfico, flyers y artes para redes sociales, fotografía de producto y de eventos, y montaje de stands para marcas en Santo Domingo y toda República Dominicana.</p>
     </div>
     <div class="filter-btns reveal">
       <button class="filter-btn active" data-filter="all">Todos</button>
       <button class="filter-btn" data-filter="diseno">Diseño Gráfico</button>
       <button class="filter-btn" data-filter="foto">Fotografía</button>
-      <button class="filter-btn" data-filter="montaje">Montaje de Exhibiciones</button>
-      <button class="filter-btn" data-filter="video">Video / Reels</button>
       <button class="filter-btn" data-filter="redes">Redes Sociales</button>
-      <button class="filter-btn" data-filter="eventos">Eventos</button>
       <button class="filter-btn" data-filter="publicidad">Publicidad Digital</button>
+      <button class="filter-btn" data-filter="eventos">Eventos</button>
+      <button class="filter-btn" data-filter="video">Video / Reels</button>
+      <button class="filter-btn" data-filter="montaje">Montaje de Exhibiciones</button>
     </div>
     <div class="gallery" id="gallery">
       <!-- PROYECTOS: se generan por JS desde PROJECTS_DATA -->
@@ -3384,6 +3385,9 @@
       ).join('');
       // Duplicado para loop infinito sin cortes
       track.innerHTML = logosHtml + logosHtml;
+      // Misma velocidad aunque se agreguen marcas: segundos por logo (más alto = más lento)
+      const SEG_POR_LOGO = 2.3;
+      track.style.animationDuration = (CLIENT_LOGOS.length * SEG_POR_LOGO) + 's';
     }
     renderMarquee();
 
@@ -3966,13 +3970,8 @@
       'Isuzu D-Max - Social Brunch Bloom': 'eventos',
     };
 
-    // Proyectos destacados (se muestran por defecto; el resto tras "Ver más")
-    const FEATURED = [
-      'Granjeros de Moca', 'Baseball Flyers', 'AG Nutrition', 'Artes de Legendarios', 'Mlopez Luxury Auto Import',
-      'Rally Frontera', 'Blessed Handbags', 'Fotos Legendarios', 'Asonahores 2025', 'Jeep Wrangler 2026',
-    ];
     // Fecha en que se agregó cada proyecto (AAAA-MM-DD). Al agregar uno nuevo, poner aquí su fecha:
-    // durante NUEVO_DIAS días sale primero en "Trabajo seleccionado" y con la etiqueta "Nuevo".
+    // durante NUEVO_DIAS días lleva la etiqueta "Nuevo". Mientras no esté en CARD_ORDER, sale primero.
     const ADDED_ON = {
       'Expomóvil Banreservas - Isuzu': '2026-11-15', 'RPM Julio - Legendarios': '2026-11-15',
       'Torneo Reid - Padel Point 360': '2026-11-15', 'Spirit Sessions - Reid & Compañía': '2026-11-15',
@@ -3994,17 +3993,19 @@
       const d = ADDED_ON[p.title];
       return !!d && (Date.now() - new Date(d + 'T00:00:00')) / 864e5 <= NUEVO_DIAS;
     };
-    // Orden visual: diseño primero, luego montajes y fotografía, agrupados por afinidad de color
+    // Orden de "Trabajo seleccionado" (dic 2026): los mejores visuales primero, intercalando
+    // diseño gráfico/flyers (lo más buscado en Google RD) con fotografía (lo segundo más buscado).
+    // Las primeras MOSTRAR_INICIO tarjetas se ven al entrar; el resto, con "Ver más".
     const CARD_ORDER = [
-      'Granjeros de Moca', 'Baseball Flyers', 'AG Nutrition', 'Artes de Legendarios', 'Mlopez Luxury Auto Import',
-      'Brotherhood League', 'Retiro Reset 2.0', 'BeLife', 'Cartesano',
-      'ML Príncipe Auto Adornos', 'Smart Tech', 'Reid y Compañía Equipos Pesados',
-      'Isuzu', 'Expomóvil Banreservas - Isuzu', 'Jeep', 'Ram',
-      'Rally Frontera',
-      'Blessed Handbags', 'Fotos Legendarios', 'RPM Julio - Legendarios', 'Asonahores 2025', 'Jeep Wrangler 2026',
-      'Expo Puerto Plata 2025', 'Polo In The City - Maserati', 'Spirit Sessions - Reid & Compañía',
-      'Premiación Fed. Dom. Deportes Ecuestres', 'Rally Playero 2025', 'Isuzu D-Max - Social Brunch Bloom',
-      'Torneo Reid - Padel Point 360', 'Resistencia CA', 'EGO Shoes',
+      // Fila 1 y 2 (visibles al entrar)
+      'Baseball Flyers', 'Jeep Wrangler 2026', 'Retiro Reset 2.0', 'Torneo Reid - Padel Point 360', 'Artes de Legendarios',
+      'Granjeros de Moca', 'RPM Julio - Legendarios', 'AG Nutrition', 'Blessed Handbags', 'Ram',
+      // Después de "Ver más"
+      'Brotherhood League', 'Isuzu D-Max - Social Brunch Bloom', 'Jeep', 'Polo In The City - Maserati', 'BeLife',
+      'Spirit Sessions - Reid & Compañía', 'Smart Tech', 'Fotos Legendarios', 'Mlopez Luxury Auto Import', 'Rally Frontera',
+      'Cartesano', 'Resistencia CA', 'ML Príncipe Auto Adornos', 'Rally Playero 2025', 'Reid y Compañía Equipos Pesados',
+      'Premiación Fed. Dom. Deportes Ecuestres', 'Isuzu', 'Asonahores 2025', 'Expomóvil Banreservas - Isuzu', 'Expo Puerto Plata 2025',
+      'EGO Shoes',
     ];
     let showAllProjects = false;
 
@@ -4020,6 +4021,13 @@
     function thumbFallback(img) {
       if (img.dataset.full && img.getAttribute('src') !== img.dataset.full) img.src = img.dataset.full;
     }
+    // Texto alternativo: tipo de trabajo + marca (+ detalle si no es "Foto 3"), p. ej.
+    // "Fotografía de Producto: Jeep Wrangler 2026" o "Diseño Gráfico: Baseball Flyers — Fernando Tatis Jr."
+    function seoAlt(p, alt) {
+      const tipo = t(p.sub || '').split(' · ')[0];
+      const extra = alt && alt !== p.title && !/\s\d+$/.test(alt) ? ` — ${alt}` : '';
+      return (tipo ? `${tipo}: ` : '') + p.title + extra;
+    }
     const cardImg = (src, alt, cls) =>
       `<img src="${thumbOf(src)}" data-full="${src}" onerror="thumbFallback(this)" alt="${alt}"${cls ? ` class="${cls}"` : ''} loading="lazy"/>`;
 
@@ -4033,20 +4041,17 @@
         </div>`;
         return;
       }
-      // Los nuevos primero (del más reciente al más antiguo) y luego el orden visual de siempre
+      // Orden de CARD_ORDER. Un proyecto que todavía no está en CARD_ORDER sale primero
+      // (los más recientes antes) para que se vea apenas se agrega.
+      const pos = p => { const k = CARD_ORDER.indexOf(p.title); return k === -1 ? -1 : k; };
       const sorted = PROJECTS_DATA.map((p, i) => ({ p, i }))
         .sort((a, b) => {
-          const na = isNew(a.p), nb = isNew(b.p);
-          if (na !== nb) return na ? -1 : 1;
-          const da = ADDED_ON[a.p.title], db = ADDED_ON[b.p.title];
-          if (na && da !== db) return da < db ? 1 : -1;
-          const oa = CARD_ORDER.indexOf(a.p.title), ob = CARD_ORDER.indexOf(b.p.title);
-          return (oa === -1 ? 999 : oa) - (ob === -1 ? 999 : ob);
+          const oa = pos(a.p), ob = pos(b.p);
+          if (oa === -1 && ob === -1) return (ADDED_ON[b.p.title] || '').localeCompare(ADDED_ON[a.p.title] || '');
+          return oa - ob;
         });
-      // Visibles al inicio: los nuevos y, después, los destacados hasta completar MOSTRAR_INICIO
-      const nuevos = sorted.filter(({ p }) => isNew(p)).map(({ p }) => p.title);
-      const inicio = nuevos.concat(FEATURED.filter(t => !nuevos.includes(t)))
-        .slice(0, Math.max(MOSTRAR_INICIO, nuevos.length));
+      const sinUbicar = sorted.filter(({ p }) => pos(p) === -1).length;
+      const inicio = sorted.slice(0, MOSTRAR_INICIO + sinUbicar).map(({ p }) => p.title);
       container.innerHTML = sorted.map(({ p, i }) => `
         <div class="project-card${inicio.includes(p.title) ? '' : ' extra hidden'}${isNew(p) ? ' is-new' : ''}"
              data-featured="${inicio.includes(p.title) ? '1' : '0'}"
@@ -4057,9 +4062,9 @@
             const slides = [{ src: p.cover, alt: p.title }]
               .concat(p.images.filter(im => im.src !== p.cover))
               .slice(0, 5);
-            if (slides.length < 2) return cardImg(p.cover, p.title);
+            if (slides.length < 2) return cardImg(p.cover, seoAlt(p, p.title));
             return `<div class="card-carousel">
-                 ${slides.map((im, j) => cardImg(im.src, im.alt, j === 0 ? 'on' : '')).join('')}
+                 ${slides.map((im, j) => cardImg(im.src, seoAlt(p, im.alt), j === 0 ? 'on' : '')).join('')}
                  <div class="cc-dots">${slides.map((_, j) => `<span class="${j === 0 ? 'on' : ''}"></span>`).join('')}</div>
                </div>`;
           })()}
@@ -4118,8 +4123,8 @@
       const p = PROJECTS_DATA[idx];
       document.getElementById('pm-title').textContent = p.title;
       document.getElementById('pm-sub').textContent = t(p.sub);
-      pmImages = p.images;
-      document.getElementById('pm-body').innerHTML = p.images.map((img, k) =>
+      pmImages = p.images.map(img => ({ src: img.src, alt: seoAlt(p, img.alt) }));
+      document.getElementById('pm-body').innerHTML = pmImages.map((img, k) =>
         `<img src="${img.src}" alt="${img.alt}" loading="lazy" onclick="openProjectPhoto(${k})"/>`
       ).join('');
       document.getElementById('project-modal').classList.add('open');
@@ -4540,6 +4545,7 @@
       ['Marketing Digital', 'Digital Marketing'],
       ['Manejo de Redes Sociales', 'Social Media Management'],
       ['Diseño Gráfico', 'Graphic Design'],
+      ['Diseño de Flyers', 'Flyer Design'],
       ['Branding', 'Branding'],
       ['Producción Audiovisual', 'Audiovisual Production'],
       ['Fotografía', 'Photography'],
@@ -4879,13 +4885,13 @@
           "availableLanguage": ["es", "en"]
         },
         "founder": { "@id": "https://loopcreativord.com/#lensy-reyes" },
-        "knowsAbout": ["Marketing digital", "Manejo de redes sociales", "Diseño gráfico", "Branding", "Producción audiovisual", "Fotografía", "Publicidad digital", "Desarrollo web"],
+        "knowsAbout": ["Marketing digital", "Diseño gráfico", "Diseño de flyers", "Fotografía de producto", "Fotografía de eventos", "Manejo de redes sociales", "Branding", "Producción audiovisual", "Publicidad digital", "Desarrollo web"],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Servicios de Loop Creativo",
           "itemListElement": [
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Manejo de redes sociales" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño gráfico y branding" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño gráfico, flyers y branding" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Producción audiovisual y reels" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fotografía de producto y eventos" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Publicidad digital" } },
